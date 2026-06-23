@@ -12,6 +12,7 @@ import time
 from collections import deque
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
+from typing import Optional
 
 from scipy.optimize import linprog
 from tqdm import tqdm
@@ -28,8 +29,8 @@ _CKPT_INTERVAL = 1000
 # Worker-process globals (set once per worker via _init_worker)
 # ---------------------------------------------------------------------------
 
-_worker_n: int | None = None
-_worker_walls: list | None = None
+_worker_n: Optional[int] = None
+_worker_walls: Optional[list] = None
 
 
 def _init_worker(n: int, walls: list) -> None:
@@ -280,10 +281,10 @@ def find_all_chambers(n: int) -> set:
 
 def find_all_chambers_with_adjacency(
     n: int,
-    store: StateStore | None = None,
-    initial_visited: set | None = None,
-    initial_edges: set | None = None,
-    initial_queue: deque | None = None,
+    store: Optional[StateStore] = None,
+    initial_visited: Optional[set] = None,
+    initial_edges: Optional[set] = None,
+    initial_queue: Optional[deque] = None,
 ) -> tuple[set, set]:
     """Discover all non-empty chambers and adjacency edges via BFS.
 
