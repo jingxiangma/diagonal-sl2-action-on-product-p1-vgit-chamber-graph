@@ -27,19 +27,34 @@ wall signatures grows exponentially.
 
 ## Mathematical Setting
 
-### G-ample cone
+### Normalized G-ample region
 
-The weight vector $w = (w_1, \dots, w_n)$ must satisfy:
+Linearizations are represented by positive weights
+$w = (w_1, \dots, w_n)$, up to positive scaling. We fix that scaling by
+normalizing
 
-$$\sum_{i=1}^{n} w_i = 1, \qquad 0 < w_i < 0.5.$$
+$$\sum_{i=1}^{n} w_i = 1.$$
+
+In this normalized slice, the G-ample region — the linearizations with
+non-empty semistable locus — is
+
+$$w_i > 0, \qquad w_i \le \tfrac{1}{2}.$$
+
+The chamber search is restricted to its interior,
+
+$$w_i > 0, \qquad w_i < \tfrac{1}{2},$$
+
+where stable configurations can occur.
 
 ### Internal walls
 
-Walls are defined **only** by subset-sum equalities
+Inside this normalized region, VGIT walls are given by subset-sum equalities
 
 $$\sum_{i \in I} w_i = \tfrac{1}{2}, \qquad 2 \le |I| \le \lfloor n/2 \rfloor.$$
 
-The hyperplane $w_i = 0.5$ is the *outer boundary* — where the semistable locus becomes empty — and is **not** an internal wall.
+The equations $w_i = \tfrac{1}{2}$ define boundary faces of the G-ample
+region and are excluded from the list of internal walls. Semistable
+configurations may still exist on these faces, but the stable locus is empty.
 
 ### Slack maximization
 
@@ -52,8 +67,9 @@ For a sign vector $\sigma$, the feasibility problem is:
 
 $$ \begin{aligned} \text{Maximize } & s \\ \text{subject to } & \sigma_j \cdot \left(\sum_{i \in I_j} w_i - 0.5\right) \ge s, \quad \forall j \\ & \sum_{i=0}^{n-1} w_i = 1 \\ & w_i \ge s, \quad \forall i \\ & w_i + s \le 0.5, \quad \forall i \end{aligned} $$ 
 
-The final two constraints keep the solution strictly inside the G-ample cone:
-$w_i = 0.5$ is treated as an outer boundary, not as an internal wall.
+The final two constraints keep the solution strictly inside the normalized
+G-ample region. In particular, the boundary faces $w_i = 0.5$ are not treated
+as internal wall-crossings.
 
 ### Graph data
 
